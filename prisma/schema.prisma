@@ -1,0 +1,48 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Sample {
+  id          String       @id @default(uuid())
+  barcode     String       @unique
+  sampleType  String       
+  status      SampleStatus @default(RECEIVED)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  results     TestResult[]
+  auditLogs   AuditLog[]
+}
+
+model TestResult {
+  id            String   @id @default(uuid())
+  sampleId      String
+  sample        Sample   @relation(fields: [sampleId], references: [id], onDelete: Cascade)
+  testName      String   
+  value         Float    
+  unit          String   
+  refMin        Float    
+  refMax        Float    
+  isOutOfRange  Boolean  
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  sampleId  String?
+  sample    Sample?  @relation(fields: [sampleId], references: [id], onDelete: SetNull)
+  barcode   String?
+  action    String   
+  details   String   
+  timestamp DateTime @default(now())
+}
+
+enum SampleStatus {
+  RECEIVED
+  IN_PROCESS
+  COMPLETED
+  REJECTED
+}
