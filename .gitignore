@@ -1,5 +1,18 @@
-node_modules
-# Keep environment variables out of version control
+# Dependencies
+node_modules/
+
+# Environment variables
 .env
 
+# Editor & Agent configurations
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# Generated Prisma files
 /generated/prisma
+
+# OS files
+.DS_Store
+Thumbs.db
